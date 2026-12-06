@@ -1,0 +1,54 @@
+story,id,type,description,currently
+ashgrove,wind,ambient loop,"wind ambience bed, 60-90 s seamless loop",procedural WebAudio
+ashgrove,drone,ambient loop,"drone ambience bed, 60-90 s seamless loop",procedural WebAudio
+ashgrove,tension,ambient loop,"tension ambience bed, 60-90 s seamless loop",procedural WebAudio
+ashgrove,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+ashgrove,fire,ambient loop,"fire ambience bed, 60-90 s seamless loop",procedural WebAudio
+ashgrove,creak,one-shot,"creak sound effect",procedural WebAudio
+ashgrove,knock,one-shot,"knock sound effect",procedural WebAudio
+ashgrove,glass,one-shot,"glass sound effect",procedural WebAudio
+ashgrove,static,one-shot,"static sound effect",procedural WebAudio
+ashgrove,footsteps,one-shot,"footsteps sound effect",procedural WebAudio
+ashgrove,chime,one-shot,"chime sound effect",procedural WebAudio
+ashgrove,thunder,one-shot,"thunder sound effect",procedural WebAudio
+ashgrove,click,one-shot,"click sound effect",procedural WebAudio
+black-ledger,city,ambient loop,"city ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,rain,ambient loop,"rain ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,hum,ambient loop,"hum ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,wind,ambient loop,"wind ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,drone,ambient loop,"drone ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,fire,ambient loop,"fire ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,tension,ambient loop,"tension ambience bed, 60-90 s seamless loop",procedural WebAudio
+black-ledger,footsteps,one-shot,"footsteps sound effect",procedural WebAudio
+black-ledger,gunshot,one-shot,"gunshot sound effect",procedural WebAudio
+ember-crown,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+ember-crown,wind,ambient loop,"wind ambience bed, 60-90 s seamless loop",procedural WebAudio
+ember-crown,fire,ambient loop,"fire ambience bed, 60-90 s seamless loop",procedural WebAudio
+ember-crown,night,ambient loop,"night ambience bed, 60-90 s seamless loop",procedural WebAudio
+ember-crown,drone,ambient loop,"drone ambience bed, 60-90 s seamless loop",procedural WebAudio
+ember-crown,chime,one-shot,"chime sound effect",procedural WebAudio
+ember-crown,stinger,one-shot,"stinger sound effect",procedural WebAudio
+last-ferry,tension,ambient loop,"tension ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,fire,ambient loop,"fire ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,night,ambient loop,"night ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,sea,ambient loop,"sea ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,drone,ambient loop,"drone ambience bed, 60-90 s seamless loop",procedural WebAudio
+last-ferry,footsteps,one-shot,"footsteps sound effect",procedural WebAudio
+last-ferry,engine,one-shot,"engine sound effect",procedural WebAudio
+last-ferry,alarm,one-shot,"alarm sound effect",procedural WebAudio
+long-way-out,wind,ambient loop,"wind ambience bed, 60-90 s seamless loop",procedural WebAudio
+long-way-out,night,ambient loop,"night ambience bed, 60-90 s seamless loop",procedural WebAudio
+long-way-out,fire,ambient loop,"fire ambience bed, 60-90 s seamless loop",procedural WebAudio
+long-way-out,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+long-way-out,engine,one-shot,"engine sound effect",procedural WebAudio
+long-way-out,glass,one-shot,"glass sound effect",procedural WebAudio
+long-way-out,gunshot,one-shot,"gunshot sound effect",procedural WebAudio
+long-way-out,splash,one-shot,"splash sound effect",procedural WebAudio
+meridian,hum,ambient loop,"hum ambience bed, 60-90 s seamless loop",procedural WebAudio
+meridian,tension,ambient loop,"tension ambience bed, 60-90 s seamless loop",procedural WebAudio
+meridian,drone,ambient loop,"drone ambience bed, 60-90 s seamless loop",procedural WebAudio
+meridian,silence,ambient loop,"silence ambience bed, 60-90 s seamless loop",procedural WebAudio
+meridian,beep,one-shot,"beep sound effect",procedural WebAudio
+meridian,chime,one-shot,"chime sound effect",procedural WebAudio
