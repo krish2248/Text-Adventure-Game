@@ -144,7 +144,7 @@ export function simulate(story, runs = 1000, seed = 1, knots = []) {
     let words = 0;
     let lastText = '';
     try {
-      while (steps < 2000) {
+      while (steps < 400) {
         while (s.canContinue) {
           const text = s.Continue();
           lastText = text;
@@ -166,7 +166,7 @@ export function simulate(story, runs = 1000, seed = 1, knots = []) {
     result.maxSteps = Math.max(result.maxSteps, steps);
     result.wordsPerRun.push(words);
     result.choicesPerRun.push(steps);
-    if (steps >= 2000) result.errors.push('run exceeded 2000 choices (loop?)');
+    if (steps >= 400) result.errors.push('run exceeded 400 choices (loop?)');
     if (ending) result.endingsHit.set(ending, (result.endingsHit.get(ending) ?? 0) + 1);
     else if (result.deadEnds.length < 5) result.deadEnds.push(lastText.trim().slice(0, 100) || '(no text)');
     else result.deadEnds.push('…');
