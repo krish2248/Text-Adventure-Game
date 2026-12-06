@@ -9,7 +9,8 @@
     "build": "npm run stories && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node tools/check-legacy.mjs && npm run check && vitest run",
-    "images": "node tools/images.mjs"
+    "images": "node tools/images.mjs",
+    "prompts": "node tools/prompts.mjs"
   },
   "repository": {
     "type": "git",

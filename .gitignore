@@ -3,4 +3,5 @@ dist
 .env
 .env.local
 public/stories/
-assets/raw/
+assets/raw/*
+!assets/raw/README.txt
