@@ -15,7 +15,6 @@ Welcome to the **Text Adventure Game**, a browser-based interactive storytelling
   - Ancient Curse
   - Man Vs Wild
   - Zombie Apocalypse
-  - The Count of Monte Cristo
 - **Dynamic Storytelling**: Each adventure has multiple choices and endings, allowing for replayability.
 - **Dark/Light Mode**: Toggle between dark and light themes for a comfortable reading experience.
 - **Responsive Design**: Optimized for desktop and mobile browsers.
