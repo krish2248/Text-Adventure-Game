@@ -37,8 +37,8 @@ function card(m: StoryMeta): string {
   const found = Object.keys(p.endings).length;
   const auto = readSave(m.id, 'auto');
   return `<article class="story-card" data-id="${m.id}" data-skin="${m.skin}">
-    <button class="story-open" data-open="${m.id}" aria-label="${esc(m.title)} — details">
-      <div class="cover">${paint(coverScene(m), { palette: m.palette, skin: m.skin })}</div>
+    <button class="story-open" data-open="${m.id}">
+      <div class="cover" data-cover="${m.id}"></div>
       <div class="story-info">
         <span class="genre">${esc(m.genre)}</span>
         <h3>${esc(m.title)}</h3>
@@ -48,6 +48,27 @@ function card(m: StoryMeta): string {
     </button>
     ${auto ? `<a class="btn btn-sm continue" href="#/play/${m.id}?continue=1">Continue · ${esc(auto.label)}</a>` : ''}
   </article>`;
+}
+
+// Covers are painted lazily (when near the viewport, in idle time) so the home page
+// doesn't block the main thread generating 14 SVG scenes at once.
+let coverObserver: IntersectionObserver | null = null;
+function paintCoversLazily(): void {
+  coverObserver?.disconnect();
+  const idle = (fn: () => void) => ('requestIdleCallback' in window ? (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(fn) : setTimeout(fn, 1));
+  coverObserver = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        coverObserver!.unobserve(el);
+        const m = library.find((x) => x.id === el.dataset.cover);
+        if (m) idle(() => (el.innerHTML = paint(coverScene(m), { palette: m.palette, skin: m.skin })));
+      }
+    },
+    { rootMargin: '200px' },
+  );
+  view.querySelectorAll<HTMLElement>('[data-cover]').forEach((el) => coverObserver!.observe(el));
 }
 
 async function home(): Promise<void> {
@@ -60,7 +81,7 @@ async function home(): Promise<void> {
   document.title = 'Choicebound — cinematic interactive stories';
   view.innerHTML = `
     <section class="hero" data-skin="${featured?.skin ?? 'cinema'}">
-      <div class="hero-art kb-a">${featured ? paint(coverScene(featured), { palette: featured.palette, skin: featured.skin }) : ''}</div>
+      <div class="hero-art kb-a" ${featured ? `data-cover="${featured.id}"` : ''}></div>
       <div class="hero-text">
         <p class="kicker">Choicebound · cinematic interactive stories</p>
         <h1>Every choice<br>leaves a mark.</h1>
@@ -79,6 +100,7 @@ async function home(): Promise<void> {
         <div><b>Play your way</b><p>Text speed, instant mode, reduced motion, keyboard play (1–9, Space, Z to undo), three save slots and a hardcore mode with no going back.</p></div>
       </div>
     </section>`;
+  paintCoversLazily();
 }
 
 function sheet(id: string): void {
