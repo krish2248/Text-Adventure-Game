@@ -1,0 +1,38 @@
+{
+  "name": "choicebound",
+  "version": "2.0.0",
+  "description": "Cinematic choice-based story game (Ink + Vite + TypeScript)",
+  "scripts": {
+    "stories": "node tools/build-stories.mjs",
+    "check": "node tools/check-stories.mjs",
+    "dev": "npm run stories && vite",
+    "build": "npm run stories && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tools/check-legacy.mjs && npm run check && vitest run",
+    "images": "node tools/images.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krish2248/Text-Adventure-Game.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/krish2248/Text-Adventure-Game/issues"
+  },
+  "homepage": "https://github.com/krish2248/Text-Adventure-Game#readme",
+  "dependencies": {
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "inkjs": "^2.4.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
