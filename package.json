@@ -6,7 +6,7 @@
     "stories": "node tools/build-stories.mjs",
     "check": "node tools/check-stories.mjs",
     "dev": "npm run stories && vite",
-    "build": "npm run stories && tsc --noEmit && vite build",
+    "build": "npm run stories && node tools/covers.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node tools/check-legacy.mjs && npm run check && vitest run",
     "images": "node tools/images.mjs",
