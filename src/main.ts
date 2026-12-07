@@ -3,7 +3,6 @@ import './styles/base.css';
 import './styles/stage.css';
 import './styles/skins.css';
 import { initTheme, mountHubBar, toast } from './kit/kit';
-import { paint } from './art';
 import type { StoryMeta } from './engine';
 import { playStory } from './stage';
 import { progress, readSave } from './progress';
@@ -29,7 +28,6 @@ async function loadLibrary(): Promise<StoryMeta[]> {
   return library;
 }
 
-const coverScene = (m: StoryMeta) => m.scenes[0] ?? m.id;
 const kindIcon: Record<string, string> = { good: '☀', bad: '☠', secret: '✦', neutral: '◆' };
 
 function card(m: StoryMeta): string {
@@ -38,7 +36,7 @@ function card(m: StoryMeta): string {
   const auto = readSave(m.id, 'auto');
   return `<article class="story-card" data-id="${m.id}" data-skin="${m.skin}">
     <button class="story-open" data-open="${m.id}">
-      <div class="cover" data-cover="${m.id}"></div>
+      <div class="cover">${coverImg(m.id)}</div>
       <div class="story-info">
         <span class="genre">${esc(m.genre)}</span>
         <h3>${esc(m.title)}</h3>
@@ -50,26 +48,10 @@ function card(m: StoryMeta): string {
   </article>`;
 }
 
-// Covers are painted lazily (when near the viewport, in idle time) so the home page
-// doesn't block the main thread generating 14 SVG scenes at once.
-let coverObserver: IntersectionObserver | null = null;
-function paintCoversLazily(): void {
-  coverObserver?.disconnect();
-  const idle = (fn: () => void) => ('requestIdleCallback' in window ? (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(fn) : setTimeout(fn, 1));
-  coverObserver = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target as HTMLElement;
-        coverObserver!.unobserve(el);
-        const m = library.find((x) => x.id === el.dataset.cover);
-        if (m) idle(() => (el.innerHTML = paint(coverScene(m), { palette: m.palette, skin: m.skin })));
-      }
-    },
-    { rootMargin: '200px' },
-  );
-  view.querySelectorAll<HTMLElement>('[data-cover]').forEach((el) => coverObserver!.observe(el));
-}
+// Covers are pre-rendered to WebP at build time (tools/covers.mjs): rasterising the vector
+// paintings in the browser cost seconds of main-thread time on phones.
+const coverImg = (id: string, eager = false) =>
+  `<img src="covers/${id}.webp" alt="" width="960" height="540" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 
 async function home(): Promise<void> {
   const lib = await loadLibrary();
@@ -81,7 +63,7 @@ async function home(): Promise<void> {
   document.title = 'Choicebound — cinematic interactive stories';
   view.innerHTML = `
     <section class="hero" data-skin="${featured?.skin ?? 'cinema'}">
-      <div class="hero-art kb-a" ${featured ? `data-cover="${featured.id}"` : ''}></div>
+      <div class="hero-art kb-a">${featured ? coverImg(featured.id, true) : ''}</div>
       <div class="hero-text">
         <p class="kicker">Choicebound · cinematic interactive stories</p>
         <h1>Every choice<br>leaves a mark.</h1>
@@ -100,7 +82,6 @@ async function home(): Promise<void> {
         <div><b>Play your way</b><p>Text speed, instant mode, reduced motion, keyboard play (1–9, Space, Z to undo), three save slots and a hardcore mode with no going back.</p></div>
       </div>
     </section>`;
-  paintCoversLazily();
 }
 
 function sheet(id: string): void {
@@ -112,7 +93,7 @@ function sheet(id: string): void {
   const back = document.createElement('div');
   back.className = 'modal-backdrop';
   back.innerHTML = `<div class="modal card sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-cover">${paint(coverScene(m), { palette: m.palette, skin: m.skin })}</div>
+    <div class="sheet-cover">${coverImg(m.id, true)}</div>
     <p class="genre">${esc(m.genre)} · ~${m.minutes} min per path · ${m.words.toLocaleString()} words</p>
     <h2 id="sheet-title">${esc(m.title)}</h2>
     <p>${esc(m.blurb)}</p>
@@ -164,7 +145,10 @@ async function play(id: string, params: URLSearchParams): Promise<void> {
   });
 }
 
+let firstRoute = true;
 async function route(): Promise<void> {
+  const initial = firstRoute;
+  firstRoute = false;
   dispose?.();
   dispose = null;
   document.body.classList.remove('playing');
@@ -179,7 +163,9 @@ async function route(): Promise<void> {
     return;
   }
   const vt = (document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown }).startViewTransition;
-  if (vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, home);
+  // No transition on the first render: there is nothing to animate from, and capturing the
+  // snapshot cost seconds of main-thread time on phones.
+  if (vt && !initial && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, home);
   else await home();
   if (!m) window.scrollTo(0, 0);
 }

@@ -12,7 +12,7 @@ body { background: var(--bg); }
 /* ---------- Hero */
 .hero { position: relative; min-height: min(78vh, 760px); display: grid; align-items: end; overflow: hidden; isolation: isolate; color: #f4f1ea; }
 .hero-art { position: absolute; inset: 0; z-index: -2; }
-.hero-art svg { width: 100%; height: 100%; display: block; }
+.hero-art svg, .hero-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(5 6 12 / 0.92) 0%, rgb(5 6 12 / 0.55) 55%, rgb(5 6 12 / 0.1) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
 .hero-text { padding: var(--space-8) clamp(1rem, 6vw, 5rem) var(--space-7); max-width: 760px; display: grid; gap: var(--space-4); }
 .hero h1 { font: 700 clamp(2.6rem, 2rem + 4vw, 5.2rem)/0.98 var(--story-font); letter-spacing: -0.02em; margin: 0; }
@@ -32,8 +32,8 @@ body { background: var(--bg); }
 .story-open { all: unset; cursor: pointer; display: grid; }
 .story-open:focus-visible { box-shadow: inset var(--focus); }
 .cover { aspect-ratio: 16 / 10; overflow: hidden; }
-.cover svg { width: 100%; height: 100%; display: block; transition: transform 1.2s var(--ease-out); }
-.story-card:hover .cover svg { transform: scale(1.07); }
+.cover svg, .cover img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.story-card:hover .cover svg, .story-card:hover .cover img { transform: scale(1.07); }
 .grid-small .cover { aspect-ratio: 16 / 7; }
 .story-info { padding: var(--space-4) var(--space-5) var(--space-5); display: grid; gap: var(--space-2); }
 .story-info h3 { font: 700 var(--step-2)/1.1 var(--story-font); margin: 0; }
@@ -51,7 +51,7 @@ body { background: var(--bg); }
 .sheet { padding: 0; width: min(640px, 100%); }
 .sheet > :not(.sheet-cover) { margin-left: var(--space-6); margin-right: var(--space-6); }
 .sheet-cover { aspect-ratio: 16 / 7; overflow: hidden; border-radius: var(--radius-3) var(--radius-3) 0 0; margin-bottom: var(--space-4); }
-.sheet-cover svg { width: 100%; height: 100%; display: block; }
+.sheet-cover svg, .sheet-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .sheet h2 { font: 700 var(--step-3)/1.05 var(--story-font); margin-top: var(--space-2); }
 .sheet h3 { margin-top: var(--space-5); font-size: var(--step-1); }
 .sheet h3 small { color: var(--text-3); font-weight: 600; }
